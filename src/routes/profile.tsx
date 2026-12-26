@@ -42,6 +42,7 @@ import { ProgressiveBlur } from "@/components/ui/progressive-blur";
 import { LiquidGlassPanel } from "@/components/ui/LiquidGlassPanel";
 import { DOCK_ICON_PACKS, DockIcon, type DockIconPack } from "@/components/layout/DockIcons";
 import { toastManager } from "@/components/ui/toast";
+import { useSwarm } from "@/features/swarm-rendering";
 
 export const Route = createFileRoute("/profile")({
   head: () => ({ meta: [{ title: "Profile — MeowMovies" }] }),
@@ -666,6 +667,9 @@ function ProfilePage() {
             </button>
           )}
         </div>
+
+        {/* Swarm Construction Engine (SCE) control card */}
+        <SwarmControlCard accentHex={palette.liftedHex} />
       </div>
 
       <div className="mt-10">
@@ -677,6 +681,77 @@ function ProfilePage() {
           <ContentRow title="Recommended for You" movies={recentlyRecommended} />
         )}
       </div>
+    </div>
+  );
+}
+
+function SwarmControlCard({ accentHex }: { accentHex: string }) {
+  const { orchestrator, metrics } = useSwarm();
+  const cfg = orchestrator?.getConfig();
+  const enabled = cfg?.enabled ?? true;
+  const showLabels = cfg?.showLabels ?? true;
+  const showWireframes = cfg?.showWireframes ?? true;
+
+  if (!orchestrator) return null;
+
+  return (
+    <div className="mt-4 p-4 rounded-2xl glass-liquid space-y-3">
+      <div className="flex items-center justify-between gap-4 flex-wrap">
+        <div className="min-w-0">
+          <div className="flex items-center gap-2">
+            <p className="font-semibold text-sm text-white">Swarm Construction Engine</p>
+            <span
+              className="rounded-full px-2 py-0.5 text-[10px] font-bold font-mono uppercase tracking-wider text-black"
+              style={{ backgroundColor: enabled ? accentHex : "#71717a" }}
+            >
+              {metrics.deviceTier} · {metrics.cursorCount || 0} agents
+            </span>
+          </div>
+          <p className="text-xs text-white/55 mt-0.5">
+            Collaborative cursor construction on page load and scroll. Respects reduced motion.
+          </p>
+        </div>
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => orchestrator.replay()}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full glass-pill text-xs font-semibold text-white hover:bg-white/15 transition cursor-pointer"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            Replay Build
+          </button>
+          <Switch
+            checked={enabled}
+            onCheckedChange={(checked) => orchestrator.updateConfig({ enabled: checked })}
+            aria-label="Toggle Swarm Construction Engine"
+          />
+        </div>
+      </div>
+
+      {enabled && (
+        <div className="flex flex-wrap items-center gap-5 pt-2.5 border-t border-white/[0.08] text-xs text-white/75">
+          <label className="flex items-center gap-2 cursor-pointer">
+            <Switch
+              checked={showLabels}
+              onCheckedChange={(checked) => orchestrator.updateConfig({ showLabels: checked })}
+              aria-label="Show collaborator labels"
+            />
+            <span>Collaborator labels</span>
+          </label>
+          <label className="flex items-center gap-2 cursor-pointer">
+            <Switch
+              checked={showWireframes}
+              onCheckedChange={(checked) => orchestrator.updateConfig({ showWireframes: checked })}
+              aria-label="Show blueprint wireframes"
+            />
+            <span>Blueprint wireframes</span>
+          </label>
+          <span className="ml-auto font-mono text-[11px] text-white/45">
+            {metrics.completedTasks}/{metrics.totalTasks} built · {metrics.fps} FPS
+            {metrics.initialBuildMs ? ` · ${(metrics.initialBuildMs / 1000).toFixed(2)}s` : ""}
+          </span>
+        </div>
+      )}
     </div>
   );
 }

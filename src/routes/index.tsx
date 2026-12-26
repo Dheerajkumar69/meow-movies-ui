@@ -181,7 +181,13 @@ function Home() {
                 />
               );
             })}
-            <footer className="px-4 md:px-10 pt-10 pb-8 text-xs text-white/45">
+            <footer
+              data-swarm=""
+              data-swarm-type="footer"
+              data-swarm-priority="8"
+              data-swarm-animation="wipe"
+              className="px-4 md:px-10 pt-10 pb-8 text-xs text-white/45"
+            >
               <div className="rounded-3xl glass-liquid px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <p className="ame-kicker mb-1">MEOWMOVIES CINEMA</p>

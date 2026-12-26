@@ -140,6 +140,10 @@ export function MacDock() {
       <nav
         aria-label="Primary dock navigation"
         aria-hidden={isTucked}
+        data-swarm=""
+        data-swarm-type="nav"
+        data-swarm-priority="1"
+        data-swarm-animation="wipe"
         onMouseEnter={() => setEdgeHovered(true)}
         onMouseLeave={() => setEdgeHovered(false)}
         className={`fixed bottom-0 inset-x-0 z-40 pointer-events-none flex items-center justify-center px-2 sm:px-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${

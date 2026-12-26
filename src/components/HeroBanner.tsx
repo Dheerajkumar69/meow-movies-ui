@@ -461,6 +461,10 @@ export function HeroBanner({ compactTop = false }: { compactTop?: boolean } = {}
   return (
     <section
       ref={sectionRef}
+      data-swarm=""
+      data-swarm-type="hero"
+      data-swarm-priority="2"
+      data-swarm-animation="draw"
       className={`relative w-full overflow-hidden touch-pan-y ${
         compactTop
           ? "h-[64svh] sm:h-[74svh] min-h-[360px]"

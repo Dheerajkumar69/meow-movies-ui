@@ -139,6 +139,10 @@ export function MacMenuBar() {
 
   return (
     <header
+      data-swarm=""
+      data-swarm-type="header"
+      data-swarm-priority="1"
+      data-swarm-animation="wipe"
       className={`fixed top-0 inset-x-0 z-50 pointer-events-none transform-gpu transition-all duration-300 ${
         isTheaterRoute && scrolledDown ? "-translate-y-full opacity-0" : "translate-y-0 opacity-100"
       }`}
@@ -170,6 +174,9 @@ export function MacMenuBar() {
           <Link
             to="/"
             preload="intent"
+            data-swarm=""
+            data-swarm-type="logo"
+            data-swarm-priority="1"
             className="flex items-center gap-2 sm:gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full"
           >
             <div className="relative h-7 w-7 rounded-full overflow-hidden ring-1 ring-white/20 shadow-md transition-transform duration-200 group-hover:scale-105 shrink-0">
