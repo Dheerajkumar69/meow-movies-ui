@@ -114,6 +114,10 @@ export function ContentRow({
       <div className="flex items-end justify-between px-4 md:px-10 mb-3.5 sm:mb-4 gap-4">
         <div className="flex items-center gap-3 min-w-0">
           <div
+            data-swarm=""
+            data-swarm-type="separator"
+            data-swarm-priority="4"
+            data-swarm-animation="stroke"
             className="w-1 h-7 rounded-full shrink-0 transition-colors duration-500"
             style={{
               background: "linear-gradient(180deg, var(--accent) 0%, rgba(255,255,255,0.2) 100%)",
@@ -122,7 +126,13 @@ export function ContentRow({
           />
           <div className="min-w-0">
             <p className="ame-kicker mb-0.5 truncate">{rowKickerForTitle(title)}</p>
-            <h2 className="text-lg md:text-xl font-bold ame-display text-white truncate">
+            <h2
+              data-swarm=""
+              data-swarm-type="heading"
+              data-swarm-priority="4"
+              data-swarm-animation="heading"
+              className="text-lg md:text-xl font-bold ame-display text-white truncate"
+            >
               {title}
             </h2>
           </div>
@@ -130,6 +140,10 @@ export function ContentRow({
         <button
           type="button"
           onClick={handleSeeAll}
+          data-swarm=""
+          data-swarm-type="button"
+          data-swarm-priority="4"
+          data-swarm-animation="build"
           className="inline-flex items-center gap-1.5 rounded-full glass-pill px-3 py-1.5 text-xs font-semibold text-white/75 hover:text-white transition-all duration-200 group/seeall cursor-pointer shrink-0"
         >
           See all

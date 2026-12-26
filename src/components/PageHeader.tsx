@@ -34,7 +34,12 @@ export function PageHeader({
       <div className="relative z-10 max-w-[1600px] mx-auto px-4 md:px-10 animate-fade-in">
         {eyebrow && (
           <div className="mb-3 block">
-            <div className="inline-flex items-center gap-2 rounded-full glass-pill px-3 py-1">
+            <div
+              data-swarm=""
+              data-swarm-type="badge"
+              data-swarm-priority="2"
+              className="inline-flex items-center gap-2 rounded-full glass-pill px-3 py-1"
+            >
               <span
                 className="h-1.5 w-1.5 rounded-full"
                 style={{ backgroundColor: "var(--accent)" }}
@@ -43,11 +48,23 @@ export function PageHeader({
             </div>
           </div>
         )}
-        <h1 className="block w-full text-left text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight ame-display text-white">
+        <h1
+          data-swarm=""
+          data-swarm-type="heading"
+          data-swarm-priority="2"
+          data-swarm-animation="heading"
+          className="block w-full text-left text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight ame-display text-white"
+        >
           {title}
         </h1>
         {description && (
-          <p className="mt-2.5 text-sm sm:text-base text-white/60 max-w-2xl leading-relaxed">
+          <p
+            data-swarm=""
+            data-swarm-type="paragraph"
+            data-swarm-priority="3"
+            data-swarm-animation="write"
+            className="mt-2.5 text-sm sm:text-base text-white/60 max-w-2xl leading-relaxed"
+          >
             {description}
           </p>
         )}

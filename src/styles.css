@@ -748,4 +748,27 @@ html.is-scrolling .row-scroll > div {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  [data-sce-overlay] {
+    display: none !important;
+  }
+  [data-sce-state] {
+    clip-path: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ── Swarm Construction Engine (SCE) compositor safeguards ──────────────── */
+.sce-overlay-layer {
+  contain: layout style size;
+  pointer-events: none;
+}
+
+[data-sce-overlay] {
+  pointer-events: none;
+}
+
+.sce-cursor-node {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }

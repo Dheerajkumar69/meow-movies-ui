@@ -248,6 +248,11 @@ export const MovieCard = memo(function MovieCard({
       )}
       {/* ── Resting / Quick-hover Card Face ── */}
       <div
+        data-swarm=""
+        data-swarm-type="card"
+        data-swarm-priority="5"
+        data-swarm-animation="draw"
+        data-swarm-group={isPoster ? "poster-grid" : "landscape-grid"}
         className={`relative flex-1 rounded-2xl overflow-hidden bg-surface ring-1 ring-white/[0.08]
           transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center
           ${
