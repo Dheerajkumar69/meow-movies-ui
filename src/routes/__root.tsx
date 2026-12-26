@@ -49,9 +49,10 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   console.error(error);
   const router = useRouter();
+  const errorMessage = error instanceof Error ? error.message : String(error ?? "");
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
@@ -66,9 +67,9 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
         <p className="mt-2 text-sm text-white/65">
           Something went wrong on our end. You can try refreshing or head back home.
         </p>
-        {error.message ? (
+        {errorMessage ? (
           <p className="mt-3 text-xs text-white/50 font-mono break-all max-w-sm mx-auto">
-            {error.message}
+            {errorMessage}
           </p>
         ) : null}
         <div className="mt-6 flex flex-wrap justify-center gap-2">

@@ -232,7 +232,9 @@ export const Route = createFileRoute("/movie/$id")({
     <div className="min-h-dvh grid place-items-center p-8 text-center">
       <div>
         <h1 className="text-2xl font-semibold">Failed to load</h1>
-        <p className="text-muted-foreground mt-2 text-sm">{error.message}</p>
+        <p className="text-muted-foreground mt-2 text-sm">
+          {error instanceof Error ? error.message : String(error ?? "")}
+        </p>
         <Link to="/" className="text-primary mt-3 inline-block">
           Back to home
         </Link>

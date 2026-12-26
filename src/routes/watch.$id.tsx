@@ -135,7 +135,9 @@ export const Route = createFileRoute("/watch/$id")({
     <div className="p-8 text-center min-h-dvh grid place-items-center">
       <div>
         <h1 className="text-2xl font-semibold">Couldn&apos;t load this title</h1>
-        <p className="text-muted-foreground mt-2 text-sm">{error.message}</p>
+        <p className="text-muted-foreground mt-2 text-sm">
+          {error instanceof Error ? error.message : String(error ?? "")}
+        </p>
         <Link to="/" className="text-primary mt-3 inline-block">
           Back to home
         </Link>
